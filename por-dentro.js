@@ -9,11 +9,16 @@ if (secao && window.gsap && window.ScrollTrigger) iniciar();
 
 function iniciar() {
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true }); // a barra do Safari aparecendo/sumindo não reinicia a animação
+  secao.classList.add("ax3-on"); // liga o modo 3D (sem isso, a seção fica na versão estática)
   const $ = (s) => secao.querySelector(s);
   const $$ = (s) => [...secao.querySelectorAll(s)];
   const stick = $(".ax3-stick");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mobile = () => innerWidth < 760;
+  // iPad e celular (tela de toque): versão mais leve para rodar liso
+  const toque = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 1;
+  const leve = () => mobile() || toque;
   const LOGO = new Path2D("M215 127 208 118 200 111 192 105 179 100 165 98 151 98 138 100 126 104 114 110 104 116 91 126 78 136 66 147 18 193 8 204 7 206 28 206 82 206 119 165 157 121 164 114 172 110 177 109 183 109 192 111 202 117 208 121 215 128ZM356 74 356 75 354 84 348 92 341 97 332 100 339 102 344 104 351 110 354 116 356 124 358 118 359 114 364 108 368 104 372 102 380 100 370 96 366 94 363 91 358 82ZM92 104 92 104 94 103 100 97 114 85 126 76 134 71 144 66 151 63 162 61 171 61 179 64 187 68 194 76 270 178 276 186 282 191 294 199 300 202 308 204 320 206 352 206 352 204 347 197 341 190 337 184 221 26 218 23 212 17 206 13 201 11 194 9 188 8 175 9 166 12 157 18 150 26 146 30 140 38 136 45Z"); // símbolo oficial da ARYA (viewBox 387 x 213)
 
   /* ---------- etapas da rolagem ---------- */
@@ -167,7 +172,7 @@ function iniciar() {
 
   if (ok) {
     const [w, h] = tamanho();
-    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile() ? 1.5 : 1.8));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, leve() ? 1.5 : 1.8));
     renderer.setSize(w, h, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -212,7 +217,7 @@ function iniciar() {
     ring = new THREE.Mesh(new THREE.TorusGeometry(3.4,.006,8,180), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.25}));
     ring.rotation.x = Math.PI/2; ring.position.y = -.02; laptop.add(ring);
 
-    const n = mobile() ? 600 : 1400, pos = new Float32Array(n*3);
+    const n = leve() ? 600 : 1400, pos = new Float32Array(n*3);
     for (let i=0; i<n; i++) {
       const r = 6 + Math.random()*16, th = Math.random()*Math.PI*2, ph = Math.acos(2*Math.random()-1);
       pos[i*3] = r*Math.sin(ph)*Math.cos(th); pos[i*3+1] = r*Math.cos(ph)*.6; pos[i*3+2] = r*Math.sin(ph)*Math.sin(th);
@@ -254,13 +259,19 @@ function iniciar() {
     const antes = visivel; visivel = e[0].isIntersecting;
     if (visivel && !antes) { ultimo = performance.now(); requestAnimationFrame(loop); }
   }, {rootMargin: "200px"}).observe(secao);
-  addEventListener("pointermove", e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; });
-  addEventListener("resize", () => {
+  // Inclinação pelo mouse (no toque, o dedo está rolando a página: não mexe)
+  addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; });
+  let ultW = 0, ultH = 0;
+  function redimensionar() {
     const [w, h] = tamanho();
+    if (w === ultW && Math.abs(h - ultH) < 2) return; // nada mudou de verdade: evita piscar no iPad
+    ultW = w; ultH = h;
     camera.aspect = w/h; camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile() ? 1.5 : 1.8));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, leve() ? 1.5 : 1.8));
     renderer.setSize(w, h, false);
-  });
+  }
+  addEventListener("resize", redimensionar);
+  redimensionar();
 
   function loop(agora) {
     if (!visivel || document.hidden) return;
@@ -278,7 +289,7 @@ function iniciar() {
     ring.rotation.z = t*.1; ring.material.opacity = .2*R.glow;
     stars.rotation.y = t*.015;
 
-    if (!(mobile() && quadro % 2)) { tela(t, R.hl, R.logo); screenTex.needsUpdate = true; }
+    if (!(leve() && quadro % 2)) { tela(t, R.hl, R.logo); screenTex.needsUpdate = true; }
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
   }
