@@ -4,6 +4,7 @@
    Ligado no index.html com <script src="arya-vivo.js"></script> antes do </body>.
    Módulos:
      1) Pergunte à sua loja
+     2) Sua loja em 30 segundos
    Tudo aqui usa uma LOJA DE EXEMPLO (dados de demonstração).
    ========================================================= */
 (function () {
@@ -404,5 +405,222 @@
     } else {
       responder(0);
     }
+  })();
+  /* =======================================================
+     2) SUA LOJA EM 30 SEGUNDOS
+     ======================================================= */
+  (function suaLoja() {
+    var preco = document.getElementById("preco");
+    if (!preco || document.getElementById("sua-loja")) return;
+
+    var css = `
+    #sua-loja{padding:120px 0 90px;position:relative}
+    .sl-caixa{margin:50px auto 0;max-width:980px;border:1px solid #262626;border-radius:30px;background:#070707;padding:34px;position:relative;overflow:hidden;text-align:left}
+    .sl-caixa::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(500px 260px at 50% -20%,rgba(255,255,255,.08),transparent 70%)}
+    .sl-passos{display:flex;gap:8px;margin-bottom:26px}
+    .sl-passos i{flex:1;height:4px;border-radius:4px;background:#1f1f1f;overflow:hidden;position:relative}
+    .sl-passos i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+    .sl-passos i.on::after{transform:none}
+    .sl-etapa{animation:slEntra .45s cubic-bezier(.2,.8,.2,1)}
+    @keyframes slEntra{from{opacity:0;transform:translateX(24px)}}
+    .sl-n{font-size:12px;letter-spacing:.25em;color:#737373;text-transform:uppercase}
+    .sl-p{font:400 clamp(20px,2.6vw,28px)/1.3 Michroma,Inter,sans-serif;margin:10px 0 22px}
+    .sl-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .sl-op{display:flex;align-items:center;gap:12px;padding:18px;border-radius:18px;border:1px solid #262626;background:#0d0d0d;color:#e5e5e5;
+      font:500 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+    .sl-op .ic{width:40px;height:40px;flex:none;border-radius:12px;background:#1a1a1a;display:grid;place-items:center;font-size:19px}
+    .sl-op small{display:block;color:#737373;font-size:13px;font-weight:400;margin-top:2px}
+    .sl-op.escolhido{border-color:#fff;background:#fff;color:#000;transform:scale(.98)}
+    .sl-op.escolhido .ic{background:#000;color:#fff}
+    .sl-op.escolhido small{color:#525252}
+    @media (hover:hover){.sl-op:hover{border-color:#525252;transform:translateY(-3px)}}
+    .sl-voltar{margin-top:18px;background:none;border:0;color:#737373;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;padding:6px 0}
+    .sl-montando{min-height:360px;display:grid;place-items:center;text-align:center}
+    .sl-anel{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;border:2px solid #1f1f1f;border-top-color:#fff;animation:slGira .9s linear infinite}
+    @keyframes slGira{to{transform:rotate(360deg)}}
+    .sl-check{display:grid;gap:10px;margin-top:20px;text-align:left;font-size:15px;color:#525252}
+    .sl-check div{display:flex;align-items:center;gap:10px;transition:color .3s}
+    .sl-check div b{width:22px;height:22px;border-radius:50%;border:1px solid #333;display:grid;place-items:center;font-size:12px;transition:.3s}
+    .sl-check div.ok{color:#fff}
+    .sl-check div.ok b{background:#22c55e;border-color:#22c55e;color:#03250f}
+    .sl-res-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    .sl-res-topo h3{font:400 clamp(18px,2.2vw,24px)/1.3 Michroma,Inter,sans-serif}
+    .sl-res-topo small{color:#737373;font-size:13px}
+    .sl-app{background:#fafafa;color:#000;border-radius:22px;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .sl-c{background:#fff;border:1px solid #e4e4e7;border-radius:16px;padding:14px 16px;opacity:0;transform:translateY(16px) scale(.98);
+      transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+    .sl-c.ver{opacity:1;transform:none}
+    .sl-c.preto{background:#000;color:#fff;border-color:#000}
+    .sl-c small{display:block;font-size:12px;color:#a1a1aa}
+    .sl-c strong{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+    .sl-largo{grid-column:span 2}
+    .sl-todo{grid-column:1/-1}
+    .sl-barras{display:flex;align-items:flex-end;gap:7px;height:110px;margin-top:10px}
+    .sl-barras i{flex:1;background:#000;border-radius:6px 6px 2px 2px;height:4%;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+    .sl-barras i:last-child{background:#22c55e}
+    .sl-top div{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid #f4f4f5}
+    .sl-top div:first-of-type{border-top:0}
+    .sl-rec{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #f4f4f5;font-size:14px;line-height:1.45}
+    .sl-rec:first-of-type{border-top:0}
+    .sl-rec i{width:10px;height:10px;border-radius:50%;flex:none;margin-top:5px}
+    .sl-rec b{font-weight:600}
+    .sl-rec em{font-style:normal;margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#000;background:#f4f4f5;border-radius:999px;padding:3px 8px;white-space:nowrap}
+    .sl-acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+    .sl-aviso{margin-top:14px;font-size:12.5px;color:#737373}
+    @media (max-width:760px){
+      .sl-caixa{padding:22px 16px;border-radius:24px}
+      .sl-ops{grid-template-columns:1fr 1fr}
+      .sl-op{padding:14px;font-size:14.5px;gap:10px}
+      .sl-op .ic{width:34px;height:34px;font-size:16px}
+      .sl-app{grid-template-columns:1fr 1fr;padding:12px;gap:10px}
+      .sl-largo,.sl-c.preto,.sl-top{grid-column:1/-1}
+      .sl-c strong{font-size:20px}
+    }
+    `;
+    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+    var TIPOS = [
+      { id: "fem", ic: "♀", nome: "Moda feminina", tk: 140, prods: ["Vestido midi", "Blusa cropped", "Calça wide leg", "Saia jeans"], peca: "Vestido midi M" },
+      { id: "street", ic: "◆", nome: "Streetwear", tk: 150, prods: ["Camiseta oversized", "Calça cargo", "Moletom canguru", "Boné aba reta"], peca: "Camiseta oversized M" },
+      { id: "acess", ic: "◎", nome: "Acessórios", tk: 70, prods: ["Brinco argola", "Colar ponto de luz", "Óculos de sol", "Bolsa transversal"], peca: "Brinco argola dourado" },
+      { id: "calc", ic: "▲", nome: "Calçados", tk: 180, prods: ["Tênis casual", "Sandália rasteira", "Bota coturno", "Chinelo slide"], peca: "Tênis casual 37" },
+      { id: "inf", ic: "☺", nome: "Moda infantil", tk: 95, prods: ["Conjunto moletom", "Body manga curta", "Vestido infantil", "Tênis infantil"], peca: "Conjunto moletom 4 anos" },
+      { id: "outro", ic: "✦", nome: "Outro comércio", tk: 60, prods: ["Kit presente", "Garrafa térmica", "Caderno", "Fone de ouvido"], peca: "Kit presente" }
+    ];
+    var FAIXAS = [
+      { nome: "Até R$ 10 mil", sub: "por mês", v: 7000 },
+      { nome: "R$ 10 a 30 mil", sub: "por mês", v: 20000 },
+      { nome: "R$ 30 a 80 mil", sub: "por mês", v: 55000 },
+      { nome: "Mais de R$ 80 mil", sub: "por mês", v: 110000 }
+    ];
+    var DESAFIOS = [
+      { id: "estoque", ic: "↻", nome: "Peça que acaba sem eu ver", sub: "Estoque e grade" },
+      { id: "clientes", ic: "♡", nome: "Cliente que não volta", sub: "Fidelização" },
+      { id: "lucro", ic: "R$", nome: "Não sei quanto lucro", sub: "Números do mês" },
+      { id: "online", ic: "⇄", nome: "Vender mais online", sub: "Loja virtual" }
+    ];
+
+    var sec = el("section", "secao centro");
+    sec.id = "sua-loja";
+    sec.innerHTML =
+      '<div class="faixa">' +
+        '<span class="pg-selo"><i></i>Experimente</span>' +
+        '<h2 class="titulo">Sua loja em 30 segundos.</h2>' +
+        '<p class="texto">Responda 3 perguntas e veja <span class="destaque-texto">a ARYA montada para o seu negócio</span>. Sem cadastro.</p>' +
+        '<div class="sl-caixa"><div class="sl-passos"><i></i><i></i><i></i></div><div class="sl-corpo"></div></div>' +
+      '</div>';
+    preco.parentNode.insertBefore(sec, preco);
+    var corpo = sec.querySelector(".sl-corpo");
+    var barrinhas = sec.querySelectorAll(".sl-passos i");
+    var esc = {};
+
+    function marcar(n) { barrinhas.forEach(function (b, k) { b.classList.toggle("on", k < n); }); }
+
+    function etapa(n, pergunta, lista, campo) {
+      marcar(n - 1);
+      corpo.innerHTML = "";
+      var d = el("div", "sl-etapa", '<span class="sl-n">Pergunta ' + n + ' de 3</span><p class="sl-p"></p><div class="sl-ops"></div>');
+      d.querySelector(".sl-p").textContent = pergunta;
+      var ops = d.querySelector(".sl-ops");
+      lista.forEach(function (o, i) {
+        var b = el("button", "sl-op", '<span class="ic"></span><span><span class="nm"></span><small></small></span>');
+        b.type = "button";
+        b.querySelector(".ic").textContent = o.ic || String(i + 1);
+        b.querySelector(".nm").textContent = o.nome;
+        b.querySelector("small").textContent = o.sub || "";
+        if (!o.sub) b.querySelector("small").remove();
+        b.addEventListener("click", function () {
+          b.classList.add("escolhido");
+          esc[campo] = o;
+          depois(320, function () { proxima(n); });
+        });
+        ops.appendChild(b);
+      });
+      if (n > 1) {
+        var v = el("button", "sl-voltar", "← Voltar"); v.type = "button";
+        v.addEventListener("click", function () { mostrar(n - 1); });
+        d.appendChild(v);
+      }
+      corpo.appendChild(d);
+    }
+    function mostrar(n) {
+      if (n === 1) etapa(1, "Que tipo de loja você tem?", TIPOS, "tipo");
+      if (n === 2) etapa(2, "Quanto a loja vende por mês, mais ou menos?", FAIXAS, "faixa");
+      if (n === 3) etapa(3, "O que mais tira o seu sono hoje?", DESAFIOS, "desafio");
+    }
+    function proxima(n) { if (n < 3) mostrar(n + 1); else montar(); }
+
+    function montar() {
+      marcar(3);
+      corpo.innerHTML = "";
+      var m = el("div", "sl-etapa sl-montando",
+        '<div><div class="sl-anel"></div><p class="sl-p" style="margin:0">Montando a sua ARYA...</p>' +
+        '<div class="sl-check"><div><b>✓</b>Criando o painel da loja</div><div><b>✓</b>Ajustando produtos e grade</div><div><b>✓</b>Ligando o ARYA Pulso</div><div><b>✓</b>Separando o que fazer primeiro</div></div></div>');
+      corpo.appendChild(m);
+      m.querySelectorAll(".sl-check div").forEach(function (d, k) { depois(350 + k * 380, function () { d.classList.add("ok"); }); });
+      depois(2100, resultado);
+    }
+
+    function resultado() {
+      var t = esc.tipo, f = esc.faixa, ds = esc.desafio;
+      var fat = f.v, vendas = Math.max(1, Math.round(fat / t.tk)), lucro = fat * 0.38;
+      var semana = [.48, .55, .62, .58, .78, 1, .32];
+      var recs = {
+        estoque: ["#f87171", "<b>" + t.peca + "</b> acaba em 3 dias no ritmo atual. A ARYA avisa antes de faltar.", "Estoque"],
+        clientes: ["#22c55e", "<b>" + Math.max(2, Math.round(vendas * 0.06)) + " clientes</b> não voltam há mais de 30 dias. Um toque e a mensagem sai no WhatsApp.", "Clientes"],
+        lucro: ["#fff", "Lucro estimado do mês: <b>" + brl(lucro) + "</b>. Todo dia você sabe quanto sobrou de verdade.", "Lucro"],
+        online: ["#60a5fa", "Pedidos da loja virtual entram sozinhos como venda e <b>já baixam o estoque</b>.", "Online"]
+      };
+      var ordem = [ds.id].concat(["estoque", "clientes", "lucro", "online"].filter(function (x) { return x !== ds.id; })).slice(0, 3);
+
+      corpo.innerHTML = "";
+      var r = el("div", "sl-etapa");
+      r.innerHTML =
+        '<div class="sl-res-topo"><div><span class="sl-n">Pronto</span><h3></h3></div><small>Exemplo montado com as suas respostas</small></div>' +
+        '<div class="sl-app">' +
+          '<div class="sl-c preto"><small>Faturamento do mês</small><strong data-v="' + fat + '" data-m="1">R$ 0</strong></div>' +
+          '<div class="sl-c"><small>Vendas</small><strong data-v="' + vendas + '">0</strong></div>' +
+          '<div class="sl-c"><small>Ticket médio</small><strong data-v="' + t.tk + '" data-m="1">R$ 0</strong></div>' +
+          '<div class="sl-c sl-largo"><small>Últimos 7 dias</small><div class="sl-barras">' + semana.map(function () { return "<i></i>"; }).join("") + '</div></div>' +
+          '<div class="sl-c sl-top"><small style="margin-bottom:6px">Mais vendidos</small></div>' +
+          '<div class="sl-c sl-todo"><small style="margin-bottom:4px">✦ ARYA Pulso · o que fazer primeiro</small></div>' +
+        '</div>' +
+        '<div class="sl-acoes"><a class="botao botao-luz" href="app.html#criar">Começar grátis com essa loja</a><button type="button" class="botao botao-contorno sl-refazer">Refazer</button></div>' +
+        '<p class="sl-aviso">Números de exemplo, calculados a partir das suas respostas. Na ARYA, eles vêm das vendas reais da sua loja.</p>';
+      r.querySelector("h3").textContent = "Sua loja de " + t.nome.toLowerCase();
+      var top = r.querySelector(".sl-top");
+      t.prods.slice(0, 3).forEach(function (pn, k) {
+        var d = el("div", null, "<span></span><b></b>");
+        d.querySelector("span").textContent = pn;
+        d.querySelector("b").textContent = Math.max(1, Math.round(vendas * [0.18, 0.12, 0.09][k])) + " un.";
+        top.appendChild(d);
+      });
+      var pul = r.querySelector(".sl-todo");
+      ordem.forEach(function (id, k) {
+        var rc = recs[id];
+        var d = el("div", "sl-rec", "<i></i><span></span>" + (k === 0 ? "<em>Primeiro</em>" : ""));
+        d.querySelector("i").style.background = rc[0] === "#fff" ? "#000" : rc[0];
+        d.querySelector("span").innerHTML = rc[1];
+        pul.appendChild(d);
+      });
+      r.querySelector(".sl-refazer").addEventListener("click", function () { esc = {}; mostrar(1); });
+      corpo.appendChild(r);
+
+      r.querySelectorAll(".sl-c").forEach(function (c, k) { depois(80 + k * 110, function () { c.classList.add("ver"); }); });
+      r.querySelectorAll("strong[data-v]").forEach(function (s) {
+        var v = Number(s.dataset.v), m = s.dataset.m === "1";
+        depois(300, function () { contar(s, v, m ? brl : function (n) { return Math.round(n).toLocaleString("pt-BR"); }, 1200); });
+      });
+      depois(500, function () {
+        r.querySelectorAll(".sl-barras i").forEach(function (b, k) {
+          b.style.transitionDelay = (k * 70) + "ms";
+          b.style.height = Math.round(semana[k] * 100) + "%";
+        });
+      });
+      var y = sec.getBoundingClientRect().top + window.pageYOffset - 70;
+      if (sec.getBoundingClientRect().top < 0) window.scrollTo({ top: y, behavior: calmo ? "auto" : "smooth" });
+    }
+
+    mostrar(1);
   })();
 })();
