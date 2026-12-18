@@ -5,6 +5,7 @@
    Módulos:
      1) Pergunte à sua loja
      2) Sua loja em 30 segundos
+     3) Rolagem viva (títulos, barra de progresso, luz que segue o dedo, problemas que viram solução)
    Tudo aqui usa uma LOJA DE EXEMPLO (dados de demonstração).
    ========================================================= */
 (function () {
@@ -622,5 +623,111 @@
     }
 
     mostrar(1);
+  })();
+  /* =======================================================
+     3) ROLAGEM VIVA
+     ======================================================= */
+  (function rolagemViva() {
+    if (calmo || !("IntersectionObserver" in window)) return;
+
+    var css = `
+    .rv-p{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+    .rv-p>span{display:inline-block;transform:translateY(105%);opacity:0;filter:blur(6px);
+      transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s ease,filter .9s ease}
+    .rv-on .rv-p>span{transform:none;opacity:1;filter:none}
+    .rv-barra{position:fixed;left:0;top:0;height:2px;width:100%;z-index:9999;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
+      background:linear-gradient(90deg,rgba(255,255,255,.2),#fff)}
+    .rv-luz{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;
+      background:radial-gradient(circle,rgba(255,255,255,.075),rgba(255,255,255,0) 65%);opacity:0;transition:opacity .6s ease;will-change:transform}
+    .rv-luz.on{opacity:1}
+    .dor-item{position:relative}
+    .dor-item i{transition:transform .6s cubic-bezier(.2,.8,.2,1),background .4s,color .4s,border-color .4s}
+    .dor-item p{text-decoration:line-through;text-decoration-color:transparent;text-decoration-thickness:1.5px;transition:color .5s ease,text-decoration-color .6s ease .15s}
+    .dor-item.resolvido i{transform:rotate(360deg);background:#22c55e!important;color:#03250f!important;border-color:#22c55e!important}
+    .dor-item.resolvido p{color:#737373;text-decoration-color:#737373}
+    .dor-sol{display:block;font-size:14px;font-weight:600;color:#22c55e;margin-top:6px;opacity:0;transform:translateY(6px);transition:opacity .5s ease .5s,transform .5s ease .5s}
+    .dor-item.resolvido .dor-sol{opacity:1;transform:none}
+    `;
+    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+    /* --- títulos que se montam palavra por palavra --- */
+    var titulos = Array.prototype.filter.call(document.querySelectorAll(".secao .titulo"), function (t) {
+      return !t.closest("#por-dentro") && !t.closest(".hero") && t.children.length === 0;
+    });
+    titulos.forEach(function (t) {
+      var palavras = t.textContent.trim().split(/\s+/);
+      t.setAttribute("aria-label", t.textContent.trim());
+      t.innerHTML = "";
+      palavras.forEach(function (w, i) {
+        var p = el("span", "rv-p"); p.setAttribute("aria-hidden", "true");
+        var s = el("span"); s.textContent = w; s.style.transitionDelay = (i * 70) + "ms";
+        p.appendChild(s); t.appendChild(p);
+        if (i < palavras.length - 1) t.appendChild(document.createTextNode(" "));
+      });
+    });
+    var obsT = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("rv-on"); obsT.unobserve(e.target); } });
+    }, { threshold: 0.4, rootMargin: "0px 0px -8% 0px" });
+    titulos.forEach(function (t) { obsT.observe(t); });
+    // segurança: se por algum motivo não aparecerem, mostra depois de 6s quando estiverem na tela
+    setTimeout(function () {
+      titulos.forEach(function (t) { var r = t.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) t.classList.add("rv-on"); });
+    }, 6000);
+
+    /* --- barra de progresso da leitura --- */
+    var barra = el("div", "rv-barra"); document.body.appendChild(barra);
+    var pedido = false;
+    function atualizaBarra() {
+      pedido = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      barra.style.transform = "scaleX(" + (max > 0 ? Math.min(1, pageYOffset / max) : 0) + ")";
+    }
+    addEventListener("scroll", function () { if (!pedido) { pedido = true; requestAnimationFrame(atualizaBarra); } }, { passive: true });
+    atualizaBarra();
+
+    /* --- luz que segue o mouse ou o dedo --- */
+    var luz = el("div", "rv-luz"); document.body.appendChild(luz);
+    var lx = innerWidth / 2, ly = innerHeight / 2, ax = lx, ay = ly, andando = false, apaga = null;
+    function moveLuz() {
+      ax += (lx - ax) * 0.14; ay += (ly - ay) * 0.14;
+      luz.style.transform = "translate3d(" + ax.toFixed(1) + "px," + ay.toFixed(1) + "px,0)";
+      if (Math.abs(lx - ax) + Math.abs(ly - ay) > 0.5) requestAnimationFrame(moveLuz); else andando = false;
+    }
+    function aponta(x, y, toque) {
+      lx = x; ly = y; luz.classList.add("on");
+      if (!andando) { andando = true; requestAnimationFrame(moveLuz); }
+      clearTimeout(apaga);
+      if (toque) apaga = setTimeout(function () { luz.classList.remove("on"); }, 1200);
+    }
+    addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") aponta(e.clientX, e.clientY, false); }, { passive: true });
+    addEventListener("touchstart", function (e) { var t = e.touches[0]; if (t) aponta(t.clientX, t.clientY, true); }, { passive: true });
+    addEventListener("touchmove", function (e) { var t = e.touches[0]; if (t) aponta(t.clientX, t.clientY, true); }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () { luz.classList.remove("on"); });
+
+    /* --- problemas que viram solução --- */
+    var solucoes = ["A ARYA avisa antes de acabar.", "Lucro do mês na tela, todo dia.", "O ARYA Cresce lembra quem chamar.", "Orçamentos organizados, com alerta."];
+    var dores = document.querySelectorAll(".dor-item");
+    dores.forEach(function (d, k) {
+      if (!solucoes[k]) return;
+      var p = d.querySelector("p");
+      if (!p) return;
+      var caixa = el("div"); caixa.style.flex = "1";
+      p.parentNode.insertBefore(caixa, p);
+      caixa.appendChild(p);
+      var sol = el("span", "dor-sol"); sol.textContent = solucoes[k];
+      caixa.appendChild(sol);
+    });
+    var obsD = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var d = e.target, k = Array.prototype.indexOf.call(dores, d);
+        obsD.unobserve(d);
+        setTimeout(function () {
+          d.classList.add("resolvido");
+          var ic = d.querySelector("i"); if (ic) setTimeout(function () { ic.textContent = "✓"; }, 300);
+        }, 1400 + k * 350);
+      });
+    }, { threshold: 0.8 });
+    dores.forEach(function (d) { obsD.observe(d); });
   })();
 })();
