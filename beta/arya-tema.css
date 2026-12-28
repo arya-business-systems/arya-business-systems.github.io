@@ -1,0 +1,154 @@
+/* =========================================================
+   ARYA - arya-tema.css  (passo 0.4: tema claro e escuro)
+   O tema CLARO é o oficial e continua exatamente como era.
+   Tudo aqui dentro só vale quando o tema escuro está ligado.
+   ========================================================= */
+
+/* ---------- Botão de trocar o tema (vale nos dois temas) ---------- */
+.tema-botao {
+  width: 40px; height: 40px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.tema-botao:hover { background: var(--surface-2); }
+.tema-botao svg { width: 18px; height: 18px; display: block; }
+.topbar .tema-botao { margin-left: auto; }
+
+/* ---------- Cores principais ---------- */
+html[data-tema="escuro"] {
+  color-scheme: dark;
+  --bg: #0e0e10;
+  --surface: #17171a;
+  --surface-2: #222226;
+  --border: #2c2c31;
+  --border-strong: #45454d;
+  --text: #f4f4f5;
+  --muted: #a5a5ae;
+  --subtle: #8b8b95;
+  --accent: #f4f4f5;
+  --accent-hover: #d4d4d8;
+  --accent-ink: #0a0a0a;
+  --danger: #f87171;
+  --success: #4ade80;
+  --ring: rgba(255, 255, 255, .16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, .6);
+  background: #0e0e10;
+}
+html[data-tema="escuro"] body { background: radial-gradient(900px 420px at 85% -160px, rgba(255,255,255,.05), transparent 70%), var(--bg); }
+html[data-tema="escuro"] .auth { background-color: var(--bg); }
+html[data-tema="escuro"] .bottombar { background: rgba(20, 20, 23, .92); }
+html[data-tema="escuro"] .btn-danger { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+html[data-tema="escuro"] .btn-danger:hover { background: #991b1b; border-color: #991b1b; }
+html[data-tema="escuro"] input[type="checkbox"],
+html[data-tema="escuro"] input[type="range"] { accent-color: #f4f4f5 !important; }
+
+/* ---------- Blocos pretos: continuam pretos, com contorno para aparecer ---------- */
+html[data-tema="escuro"] .pulso-hero,
+html[data-tema="escuro"] .grid-4 .card:first-child { background: #000; border-color: #34343a; color: #fff; }
+html[data-tema="escuro"] .rl-grid2 .card:first-child { background: var(--surface); border-color: var(--border); color: var(--text); }
+html[data-tema="escuro"] .banner,
+html[data-tema="escuro"] .dh,
+html[data-tema="escuro"] .sd-card,
+html[data-tema="escuro"] .cn-hero,
+html[data-tema="escuro"] .dm-hero,
+html[data-tema="escuro"] .dm-teaser,
+html[data-tema="escuro"] .as-plano,
+html[data-tema="escuro"] .ap-selo,
+html[data-tema="escuro"] .sf-hero,
+html[data-tema="escuro"] .sf-nps-num { box-shadow: 0 0 0 1px #34343a; }
+html[data-tema="escuro"] .vt-verso,
+html[data-tema="escuro"] .cx-bloco.escuro,
+html[data-tema="escuro"] .ap-v.preto,
+html[data-tema="escuro"] .fd-num.preto { border-color: #34343a; }
+html[data-tema="escuro"] .cr-topo { border-bottom: 1px solid #34343a; }
+html[data-tema="escuro"] .as-faixa.alerta { border-color: #52525b; }
+
+/* ---------- Botões e etiquetas pretas viram claras ---------- */
+html[data-tema="escuro"] .assinatura-icone,
+html[data-tema="escuro"] .rl-periodos button.ativo,
+html[data-tema="escuro"] .oc-status.converted,
+html[data-tema="escuro"] .d32-ic.venda,
+html[data-tema="escuro"] .c33-tag.vip,
+html[data-tema="escuro"] .pp-chip.ativo,
+html[data-tema="escuro"] .pp-bolha.voce,
+html[data-tema="escuro"] .cr-cam,
+html[data-tema="escuro"] .cr-aviso.forte,
+html[data-tema="escuro"] .cr-qtd,
+html[data-tema="escuro"] .cr-pag.ativo,
+html[data-tema="escuro"] .cr-cobrar,
+html[data-tema="escuro"] .cn-aba.ativo,
+html[data-tema="escuro"] .cn-chip.ok,
+html[data-tema="escuro"] .nav-item .cn-badge,
+html[data-tema="escuro"] .tab .cn-badge,
+html[data-tema="escuro"] .mais-item .cn-badge,
+html[data-tema="escuro"] .dm-filtro.ativo,
+html[data-tema="escuro"] .dm-ic,
+html[data-tema="escuro"] .dm-chip.ok,
+html[data-tema="escuro"] .dm-desc button.ativo,
+html[data-tema="escuro"] .as-pagar,
+html[data-tema="escuro"] .ap-passo.feito .ap-bola,
+html[data-tema="escuro"] .fd-aviso .fd-ic,
+html[data-tema="escuro"] .fd-chip.ok,
+html[data-tema="escuro"] .sf-loja:nth-child(1) .sf-pos,
+html[data-tema="escuro"] .sf-chip.ok,
+html[data-tema="escuro"] .sf-saude button.ativo,
+html[data-tema="escuro"] .sf-nota,
+html[data-tema="escuro"] .sf-ava-notas button.ativo,
+html[data-tema="escuro"] .db-dica,
+html[data-tema="escuro"] .festa-check { background: #f4f4f5; border-color: #f4f4f5; color: #0a0a0a; }
+@media (max-width: 900px) {
+  html[data-tema="escuro"] .cr-barra { background: #f4f4f5; color: #0a0a0a; }
+}
+html[data-tema="escuro"] .dm-filtro.ativo small { color: #52525b; }
+html[data-tema="escuro"] .orb-anel i:nth-child(2) { background: #15803d; }
+
+/* ---------- Gráficos, anéis e contornos ---------- */
+html[data-tema="escuro"] .sf-dist div.pro i,
+html[data-tema="escuro"] .sf-loja-barra i,
+html[data-tema="escuro"] .sf-col.atual .sf-barra,
+html[data-tema="escuro"] .ap-passo.feito::before { background: #f4f4f5; }
+html[data-tema="escuro"] .sf-col.cheia:not(.atual) .sf-barra { background: #71717a; }
+html[data-tema="escuro"] .sf-dist div.neu i { background: #71717a; }
+html[data-tema="escuro"] .sf-anel .frente,
+html[data-tema="escuro"] .ap-dash-anel .c { stroke: #f4f4f5; }
+html[data-tema="escuro"] .sf-loja.aberta,
+html[data-tema="escuro"] .ap-passo.agora .ap-bola,
+html[data-tema="escuro"] .cr-vars button:hover,
+html[data-tema="escuro"] .cr-busca input:focus,
+html[data-tema="escuro"] .as-form input:focus,
+html[data-tema="escuro"] .fd-aviso { border-color: #f4f4f5; }
+html[data-tema="escuro"] .cr-busca input:focus,
+html[data-tema="escuro"] .as-form input:focus { box-shadow: 0 0 0 4px var(--ring); }
+html[data-tema="escuro"] .ap-metodo.ativo { border-color: #f4f4f5; box-shadow: 0 0 0 1px #f4f4f5; }
+html[data-tema="escuro"] .ap-passo.agora .ap-bola { color: #f4f4f5; box-shadow: 0 0 0 6px rgba(255,255,255,.08); animation: none; }
+html[data-tema="escuro"] .ap-passo.agora.feito .ap-bola { color: #0a0a0a; }
+html[data-tema="escuro"] .festa i { color: #f4f4f5; }
+html[data-tema="escuro"] #d32Svg circle[style*="rgb(10, 10, 10)"],
+html[data-tema="escuro"] #d32Svg circle[style*="#0a0a0a"] { stroke: #f4f4f5 !important; }
+html[data-tema="escuro"] .d32-leg [style*="rgb(10, 10, 10)"] { background: #f4f4f5 !important; }
+html[data-tema="escuro"] .c33-av[style*="rgb(10, 10, 10)"] { background: #52525b !important; }
+
+/* ---------- Etiquetas coloridas ---------- */
+html[data-tema="escuro"] .d32-ic.ok,
+html[data-tema="escuro"] .c33-tag.fiel { background: rgba(34,197,94,.16); color: #86efac; border-color: rgba(34,197,94,.35); }
+html[data-tema="escuro"] .c33-tag.novo { background: rgba(59,130,246,.18); color: #93c5fd; border-color: rgba(59,130,246,.4); }
+html[data-tema="escuro"] .c33-tag.sumido,
+html[data-tema="escuro"] .cn-chip.alerta { background: rgba(245,158,11,.16); color: #fcd34d; border-color: rgba(245,158,11,.4); }
+html[data-tema="escuro"] .d32-ic.canc,
+html[data-tema="escuro"] .cn-chip.erro,
+html[data-tema="escuro"] .fd-chip.alerta,
+html[data-tema="escuro"] .sf-chip.alerta { background: rgba(239,68,68,.18); color: #fca5a5; border-color: rgba(239,68,68,.4); }
+html[data-tema="escuro"] .oc-status.sent { color: #93c5fd; border-color: rgba(59,130,246,.4); }
+html[data-tema="escuro"] .oc-status.accepted { border-color: rgba(34,197,94,.35); }
+html[data-tema="escuro"] #grAviso { color: #fcd34d !important; }
+
+/* ---------- Papel branco (recibo e selos): continua claro ---------- */
+html[data-tema="escuro"] .rc-papel,
+html[data-tema="escuro"] .vt-selo:not(.alerta),
+html[data-tema="escuro"] .cr-selo { color: #0a0a0a; }
+html[data-tema="escuro"] .list-item [style*="rgb(244, 244, 245)"] { background: var(--surface-2) !important; border-color: var(--border) !important; }
+html[data-tema="escuro"] .rc-acoes .btn-ghost { background: var(--surface); }
+/* FIM DO arya-tema.css */
