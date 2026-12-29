@@ -65,7 +65,7 @@ function iniciar() {
     c.fillStyle = "#fff"; c.fillText("Fundadora", 28, SH-26);
 
     c.fillStyle = "#fff"; c.font = "400 28px Michroma, sans-serif"; c.fillText(menu[ativo], 270, 64);
-    c.fillStyle = "#666"; c.font = "500 15px Inter, sans-serif"; c.fillText("Loja exemplo · dados de demonstração", 270, 90);
+    c.fillStyle = "#666"; c.font = "500 15px Inter, sans-serif"; c.fillText("Empresa exemplo · dados de demonstração", 270, 90);
     c.fillStyle = "rgba(34,197,94,.12)"; rr(c,1100,36,150,38,19); c.fill();
     c.fillStyle = `rgba(34,197,94,${.5 + .5*Math.sin(t*4)})`; c.beginPath(); c.arc(1124,55,6,0,7); c.fill();
     c.fillStyle = VERDE; c.font = "600 15px Inter, sans-serif"; c.fillText("Tempo real", 1138, 60);
@@ -138,7 +138,7 @@ function iniciar() {
       logo(c, SW/2-170, SH/2-170, 340, "#fff");
       c.fillStyle = "#fff"; c.font = "400 56px Michroma, sans-serif"; c.textAlign = "center";
       c.fillText("A R Y A", SW/2, SH/2+90);
-      c.fillStyle = "#777"; c.font = "500 20px Inter, sans-serif"; c.fillText("Sua loja pensa com você.", SW/2, SH/2+135);
+      c.fillStyle = "#777"; c.font = "500 20px Inter, sans-serif"; c.fillText("Sua empresa pensa com você.", SW/2, SH/2+135);
       c.textAlign = "left"; c.restore();
     }
   }

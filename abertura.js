@@ -34,7 +34,7 @@
     var tela = document.createElement("div");
     tela.className = "arya-ab";
     tela.setAttribute("aria-hidden", "true");
-    tela.innerHTML = '<canvas></canvas><div class="ab-nome">ARYA</div><div class="ab-frase">Sua loja pensa com você</div><div class="ab-pular">Toque para entrar</div>';
+    tela.innerHTML = '<canvas></canvas><div class="ab-nome">ARYA</div><div class="ab-frase">Sua empresa pensa com você</div><div class="ab-pular">Toque para entrar</div>';
     document.body.insertBefore(tela, document.body.firstChild);
 
     var cv = tela.querySelector("canvas");

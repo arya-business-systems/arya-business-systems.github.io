@@ -167,16 +167,16 @@
     sec.innerHTML =
       '<div class="faixa">' +
         '<span class="pg-selo"><i></i>Inteligência ARYA</span>' +
-        '<h2 class="titulo">Pergunte à sua loja.</h2>' +
+        '<h2 class="titulo">Pergunte à sua empresa.</h2>' +
         '<p class="texto">Toque numa pergunta. A ARYA lê os números e responde na hora, <span class="destaque-texto">sempre explicando o porquê</span>.</p>' +
         '<div class="pg-palco">' +
           '<div class="pg-lado" role="tablist" aria-label="Perguntas"></div>' +
           '<div class="pg-tela" aria-live="polite">' +
-            '<div class="pg-topo"><b>ARYA</b><small>Loja de exemplo · dados de demonstração</small></div>' +
+            '<div class="pg-topo"><b>ARYA</b><small>Empresa de exemplo · dados de demonstração</small></div>' +
             '<div class="pg-conversa"></div>' +
           '</div>' +
         '</div>' +
-        '<p class="pg-aviso">Na sua loja, as respostas vêm dos seus números de verdade.</p>' +
+        '<p class="pg-aviso">Na sua empresa, as respostas vêm dos seus números de verdade.</p>' +
       '</div>';
     secaoGaleria.parentNode.insertBefore(sec, secaoGaleria);
 
@@ -274,7 +274,7 @@
       agenda(500, function () {
         var r = el("div", "pg-resp", '<div class="pg-texto"></div>');
         conversa.appendChild(r);
-        escrever(r.querySelector(".pg-texto"), "Nesta loja de exemplo eu respondo sobre <b>lucro</b>, <b>estoque</b>, <b>clientes</b>, <b>melhores dias</b> e <b>dinheiro parado</b>. Na sua loja, com os seus dados, eu vou bem além. Toque numa das perguntas.");
+        escrever(r.querySelector(".pg-texto"), "Nesta empresa de exemplo eu respondo sobre <b>lucro</b>, <b>estoque</b>, <b>clientes</b>, <b>melhores dias</b> e <b>dinheiro parado</b>. Na sua empresa, com os seus dados, eu vou bem além. Toque numa das perguntas.");
       });
     }
 
@@ -498,7 +498,7 @@
       { id: "estoque", ic: "↻", nome: "Peça que acaba sem eu ver", sub: "Estoque e grade" },
       { id: "clientes", ic: "♡", nome: "Cliente que não volta", sub: "Fidelização" },
       { id: "lucro", ic: "R$", nome: "Não sei quanto lucro", sub: "Números do mês" },
-      { id: "online", ic: "⇄", nome: "Vender mais online", sub: "Loja virtual" }
+      { id: "online", ic: "⇄", nome: "Vender mais online", sub: "E-commerce" }
     ];
 
     var sec = el("section", "secao centro");
@@ -506,7 +506,7 @@
     sec.innerHTML =
       '<div class="faixa">' +
         '<span class="pg-selo"><i></i>Experimente</span>' +
-        '<h2 class="titulo">Sua loja em 30 segundos.</h2>' +
+        '<h2 class="titulo">Sua empresa em 30 segundos.</h2>' +
         '<p class="texto">Responda 3 perguntas e veja <span class="destaque-texto">a ARYA montada para o seu negócio</span>. Sem cadastro.</p>' +
         '<div class="sl-caixa"><div class="sl-passos"><i></i><i></i><i></i></div><div class="sl-corpo"></div></div>' +
       '</div>';
@@ -545,8 +545,8 @@
       corpo.appendChild(d);
     }
     function mostrar(n) {
-      if (n === 1) etapa(1, "Que tipo de loja você tem?", TIPOS, "tipo");
-      if (n === 2) etapa(2, "Quanto a loja vende por mês, mais ou menos?", FAIXAS, "faixa");
+      if (n === 1) etapa(1, "Que tipo de empresa você tem?", TIPOS, "tipo");
+      if (n === 2) etapa(2, "Quanto a empresa vende por mês, mais ou menos?", FAIXAS, "faixa");
       if (n === 3) etapa(3, "O que mais tira o seu sono hoje?", DESAFIOS, "desafio");
     }
     function proxima(n) { if (n < 3) mostrar(n + 1); else montar(); }
@@ -556,7 +556,7 @@
       corpo.innerHTML = "";
       var m = el("div", "sl-etapa sl-montando",
         '<div><div class="sl-anel"></div><p class="sl-p" style="margin:0">Montando a sua ARYA...</p>' +
-        '<div class="sl-check"><div><b>✓</b>Criando o painel da loja</div><div><b>✓</b>Ajustando produtos e grade</div><div><b>✓</b>Ligando o ARYA Pulso</div><div><b>✓</b>Separando o que fazer primeiro</div></div></div>');
+        '<div class="sl-check"><div><b>✓</b>Criando o painel da empresa</div><div><b>✓</b>Ajustando produtos e grade</div><div><b>✓</b>Ligando o ARYA Pulso</div><div><b>✓</b>Separando o que fazer primeiro</div></div></div>');
       corpo.appendChild(m);
       m.querySelectorAll(".sl-check div").forEach(function (d, k) { depois(350 + k * 380, function () { d.classList.add("ok"); }); });
       depois(2100, resultado);
@@ -570,7 +570,7 @@
         estoque: ["#f87171", "<b>" + t.peca + "</b> acaba em 3 dias no ritmo atual. A ARYA avisa antes de faltar.", "Estoque"],
         clientes: ["#22c55e", "<b>" + Math.max(2, Math.round(vendas * 0.06)) + " clientes</b> não voltam há mais de 30 dias. Um toque e a mensagem sai no WhatsApp.", "Clientes"],
         lucro: ["#fff", "Lucro estimado do mês: <b>" + brl(lucro) + "</b>. Todo dia você sabe quanto sobrou de verdade.", "Lucro"],
-        online: ["#60a5fa", "Pedidos da loja virtual entram sozinhos como venda e <b>já baixam o estoque</b>.", "Online"]
+        online: ["#60a5fa", "Pedidos do e-commerce entram sozinhos como venda e <b>já baixam o estoque</b>.", "Online"]
       };
       var ordem = [ds.id].concat(["estoque", "clientes", "lucro", "online"].filter(function (x) { return x !== ds.id; })).slice(0, 3);
 
@@ -586,9 +586,9 @@
           '<div class="sl-c sl-top"><small style="margin-bottom:6px">Mais vendidos</small></div>' +
           '<div class="sl-c sl-todo"><small style="margin-bottom:4px">✦ ARYA Pulso · o que fazer primeiro</small></div>' +
         '</div>' +
-        '<div class="sl-acoes"><a class="botao botao-luz" href="app.html#criar">Começar grátis com essa loja</a><button type="button" class="botao botao-contorno sl-refazer">Refazer</button></div>' +
-        '<p class="sl-aviso">Números de exemplo, calculados a partir das suas respostas. Na ARYA, eles vêm das vendas reais da sua loja.</p>';
-      r.querySelector("h3").textContent = "Sua loja de " + t.nome.toLowerCase();
+        '<div class="sl-acoes"><a class="botao botao-luz" href="app.html#criar">Começar grátis com essa empresa</a><button type="button" class="botao botao-contorno sl-refazer">Refazer</button></div>' +
+        '<p class="sl-aviso">Números de exemplo, calculados a partir das suas respostas. Na ARYA, eles vêm das vendas reais da sua empresa.</p>';
+      r.querySelector("h3").textContent = "Sua empresa de " + t.nome.toLowerCase();
       var top = r.querySelector(".sl-top");
       t.prods.slice(0, 3).forEach(function (pn, k) {
         var d = el("div", null, "<span></span><b></b>");
